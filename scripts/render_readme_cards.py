@@ -29,7 +29,7 @@ CSS="""
 @keyframes pop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 @keyframes sheen{0%{transform:translateX(-260px) skewX(-20deg)}25%,100%{transform:translateX(460px) skewX(-20deg)}}
-.r{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.ti{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}\n.r{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
 .f{opacity:0;animation:fade .8s ease-out both}
 .g{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:grow .8s cubic-bezier(.2,.7,.2,1) both}
 .p{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .45s ease-out both}
