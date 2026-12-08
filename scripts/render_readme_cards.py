@@ -99,11 +99,11 @@ def hero():
     h=420
     body=f"""<rect width="{W}" height="{h}" rx="14" fill="{PAPER}"/>
     <g class="f" {d(0)}><rect class="live" x="48" y="49" width="8" height="8" rx="2" fill="{BLUE}"/>{tx(66,57,"INFORMATION SCIENCE & ENGINEERING",12,MUTED,MONO,400,'letter-spacing="1"')}</g>
-    <text class="r" {d(.15)} x="44" y="245" font-family="{SERIF}" font-size="116" letter-spacing="-2.5" fill="{INK}">K <tspan font-style="italic">Akash</tspan></text>
+    <text class="r" {d(.15)} x="44" y="245" font-family="{SERIF}" font-size="116" letter-spacing="-2.5" fill="{INK}">K Akash</text>
     <g class="r" {d(.55)}>{tx(48,338,"I build useful software, explore AI/ML,",18,SOFT,SANS)}{tx(48,365,"and share what I learn along the way.",18,SOFT,SANS)}</g>
     <g class="f" {d(.8)}>{tx(48,396,"github.com/Akashh28",13,INK,MONO)}<text class="nu" x="208" y="396" font-family="{MONO}" font-size="13" fill="{BLUE}">↗</text></g>
     """
-    write("hero.svg",(W,h,body),"K Akash — Information Science student and aspiring AI/ML engineer")
+    write("hero-one-line.svg",(W,h,body),"K Akash — Information Science student and aspiring AI/ML engineer")
 
 def heatmap(m):
     h=245
