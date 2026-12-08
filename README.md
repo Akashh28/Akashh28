@@ -13,7 +13,7 @@
 </div>
 
 <div align="center">
-  <img src="./cards/repo-01.svg" width="32.5%" alt="Pixello project card" /><img src="./cards/repo-02.svg" width="32.5%" alt="Portfolio project card" /><img src="./cards/repo-03.svg" width="32.5%" alt="Python chatbot project card" />
+  <a href="https://github.com/Akashh28/pixello"><img src="./cards/repo-01.svg" width="32.5%" alt="Pixello project card" /></a><a href="https://github.com/Akashh28/portfolioo"><img src="./cards/repo-02.svg" width="32.5%" alt="Portfolio project card" /></a><a href="https://github.com/Akashh28/CodeAlpha_BasicChatbot"><img src="./cards/repo-03.svg" width="32.5%" alt="Python chatbot project card" /></a>
 </div>
 
 <div align="center">
