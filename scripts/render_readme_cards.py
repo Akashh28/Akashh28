@@ -103,7 +103,7 @@ def hero():
     <text class="r" {d(.3)} x="44" y="290" font-family="{SERIF}" font-style="italic" font-size="116" letter-spacing="-2.5" fill="{INK}">Akash</text>
     <g class="r" {d(.55)}>{tx(48,338,"I build useful software, explore AI/ML,",18,SOFT,SANS)}{tx(48,365,"and share what I learn along the way.",18,SOFT,SANS)}</g>
     <g class="f" {d(.8)}>{tx(48,396,"github.com/Akashh28",13,INK,MONO)}<text class="nu" x="208" y="396" font-family="{MONO}" font-size="13" fill="{BLUE}">↗</text></g>
-    <g transform="translate(555 72)"><circle cx="115" cy="115" r="112" fill="none" stroke="{RULE}" stroke-width="1"/><circle cx="115" cy="115" r="82" fill="none" stroke="{BLUE}" stroke-width="1.5"/><circle cx="115" cy="115" r="51" fill="{DEEP}"/><path d="M115 0V230M0 115H230" stroke="{RULE}" stroke-width="1"/><circle class="live" cx="115" cy="115" r="7" fill="{BLUE}"/></g>"""
+    """
     write("hero.svg",(W,h,body),"K Akash — Information Science student and aspiring AI/ML engineer")
 
 def heatmap(m):
