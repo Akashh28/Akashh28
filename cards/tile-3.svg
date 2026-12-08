@@ -1,17 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="150" viewBox="0 0 380 150" role="img" aria-label="LEARN — AI / ML · Python · Information Science">
-<title>LEARN — AI / ML · Python · Information Science</title>
-<style>
-
-    .intro { opacity:0; transform:translateY(16px); animation:rise .85s cubic-bezier(.2,.75,.25,1) 1.75s forwards; }
-    .reveal { opacity:0; animation:fade .55s ease-out forwards; }
-    @keyframes rise { to { opacity:1; transform:translateY(0); } }
-    @keyframes fade { to { opacity:1; } }
-    .shine { animation:shine 5s ease-in-out 2s infinite; }
-    @keyframes shine { 0%,72%,100% { opacity:0; } 80% { opacity:.7; } }
-    @media(prefers-reduced-motion:reduce) { * { animation:none!important; opacity:1!important; transform:none!important; } }
-    
-.serif { font-family:Georgia, "Times New Roman", serif; }
-.mono { font-family:"Courier New", monospace; letter-spacing:.2px; }
-</style>
-<rect x="1" y="1" width="378" height="148" rx="18" fill="#F7F5EF" stroke="#DCD8CE"/>
-<g class="intro"><rect x="18" y="18" width="344" height="114" rx="10" fill="#EEEAE0"/><circle cx="54" cy="56" r="15" fill="#E6B84D"/><text x="54" y="60" font-family="Courier New, monospace" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">03</text><text x="82" y="57" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#242722" >LEARN</text><text x="36" y="96" font-family="Arial, sans-serif" font-size="11" font-weight="500" fill="#77786F" >AI / ML · Python · Information Science</text><text x="328" y="112" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#E6B84D" text-anchor="middle">↗</text><a href="https://github.com/Akashh28"><rect x="18" y="18" width="344" height="114" rx="10" fill="transparent"/></a></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="285" height="222" viewBox="0 0 285 222" role="img" aria-label="LEARN: AI / ML · Python · Engineering|Improving every day."><title>LEARN: AI / ML · Python · Engineering|Improving every day.</title><style>
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes sheen{0%{transform:translateX(-260px) skewX(-20deg)}25%,100%{transform:translateX(460px) skewX(-20deg)}}
+.r{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.f{opacity:0;animation:fade .8s ease-out both}
+.g{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:grow .8s cubic-bezier(.2,.7,.2,1) both}
+.p{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .45s ease-out both}
+.live{animation:pulse 1.6s ease-in-out infinite}
+.sh{animation:sheen 5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.r,.f,.g,.p,.live,.sh{animation:none!important;opacity:1!important;transform:none!important}}
+</style><defs><clipPath id="clip"><rect width="285.3333333333333" height="210" rx="14"/></clipPath></defs><g class="r" style="animation-delay:0.60s"><g clip-path="url(#clip)"><rect width="285.3333333333333" height="210" fill="#ffc81a"/><rect class="sh" x="-100" y="-10" width="65" height="230" fill="#ffffff" opacity=".18"/></g><text x="24" y="38" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#ffffff" >LEARN</text><text class="r" style="animation-delay:1.00s" x="22" y="112" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="48" fill="#ffffff">∞ <tspan font-style="italic" font-size="26">curiosity</tspan></text><text x="24" y="153" font-family="Geist, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#ffffff" >AI / ML · Python · Engineering</text><text x="24" y="174" font-family="Geist, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#ffffff" >Improving every day.</text></g></svg>
