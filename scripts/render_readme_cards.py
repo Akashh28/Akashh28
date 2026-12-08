@@ -155,7 +155,7 @@ def tile(i,title,color,number,unit,blurb):
     write(f"tile-{i}.svg",(w,h,body),f"{title}: {blurb}",left=xoffset,right=right)
 
 def section_title():
-    body=f'<text x="2" y="46" font-family="{SERIF}" font-size="34" fill="{INK}">What I\\'m <tspan font-style="italic">building</tspan></text>'
+    body=f'<text x="2" y="46" font-family="{SERIF}" font-size="34" fill="{INK}">What I\'m <tspan font-style="italic">building</tspan></text>'
     write("title-coding.svg",(W,64,body),"What I'm building",bottom=0)
 
 def project(i,p):
