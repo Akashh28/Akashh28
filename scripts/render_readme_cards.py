@@ -86,6 +86,58 @@ def load_days():
             continue
     return days
 
+def refresh_contributions():
+    token = os.getenv("PROFILE_STATS_TOKEN") or os.getenv("GH_TOKEN")
+    if not token:
+        raise SystemExit("Set the PROFILE_STATS_TOKEN repository secret for contribution refresh.")
+
+    today = date.today()
+    start = today - timedelta(days=364)
+    query = """
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        contributionsCollection(from: $from, to: $to) {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays { date contributionCount color weekday }
+            }
+          }
+        }
+      }
+    }
+    """
+    variables = {
+        "login": USER,
+        "from": datetime.combine(start, datetime.min.time(), timezone.utc).isoformat().replace("+00:00", "Z"),
+        "to": datetime.combine(today, datetime.max.time(), timezone.utc).isoformat().replace("+00:00", "Z"),
+    }
+    body = json.dumps({"query": query, "variables": variables}).encode()
+    request = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=body,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "Akashh28-profile-renderer/1.0",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=40) as response:
+        result = json.loads(response.read())
+    if result.get("errors"):
+        raise SystemExit("GitHub GraphQL error: " + json.dumps(result["errors"]))
+    calendar = result["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    DATA.parent.mkdir(parents=True, exist_ok=True)
+    DATA.write_text(json.dumps({
+        "username": USER,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "total_contributions": calendar["totalContributions"],
+        "weeks": calendar["weeks"],
+    }, indent=2) + "\\n", encoding="utf-8")
+    print("Updated contribution data from GitHub.")
+
 def metrics(days):
     today = date.today()
     first = today - timedelta(days=364)
