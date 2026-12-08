@@ -1,23 +1,22 @@
-
-name: Refresh animated profile cards
+name: Refresh animated GitHub profile
 
 on:
   schedule:
-    - cron: "17 2 * * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: profile-cards
+  group: profile-art
   cancel-in-progress: false
 
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out latest profile repository
+      - name: Check out profile repository
         uses: actions/checkout@v4
         with:
           ref: main
@@ -28,25 +27,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install font subsetting dependency
-        run: python -m pip install --upgrade fonttools
+      - name: Install image dependency
+        run: python -m pip install --upgrade pillow
 
-      - name: Refresh JSON and render SVG cards
-        env:
-          PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
-        run: python scripts/render_profile_cards.py --refresh-data
+      - name: Render animated SVG cards
+        run: python scripts/render_readme_cards.py
 
-      - name: Commit refreshed cards and data
+      - name: Commit refreshed SVG cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add data/contributions.json cards/*.svg
-
+          git add cards/*.svg
           if git diff --cached --quiet; then
-            echo "No profile card changes to commit."
+            echo "No visual changes to commit."
           else
-            git commit -m "chore: refresh animated profile cards"
+            git commit -m "chore: refresh animated profile art"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
