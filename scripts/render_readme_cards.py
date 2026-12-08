@@ -135,7 +135,7 @@ def refresh_contributions():
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "total_contributions": calendar["totalContributions"],
         "weeks": calendar["weeks"],
-    }, indent=2) + "\\n", encoding="utf-8")
+    }, indent=2) + "\n", encoding="utf-8")
     print("Updated contribution data from GitHub.")
 
 def metrics(days):
