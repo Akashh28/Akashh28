@@ -82,24 +82,14 @@ def load():
         monthly.append((datetime(y,m,1).strftime("%b"),sum(v for d,v in counts.items() if d.year==y and d.month==m)))
     best=max(dates,key=lambda d:counts[d])
     return {"days":counts,"first":first,"today":today,"total":sum(counts.values()),"streak":streak,"longest":longest,"active":sum(v>0 for v in counts.values()),"monthly":monthly,"best":best,"best_count":counts[best]}
-def avatar_rows():
-    try:
-        from PIL import Image
-        req=urllib.request.Request(f"https://github.com/{USER}.png?size=240",headers={"User-Agent":"Akashh28-profile-renderer"})
-        with urllib.request.urlopen(req,timeout=20) as r: im=Image.open(io.BytesIO(r.read())).convert("L")
-        im=im.resize((47,30)); ramp=" .:-=+*#%@"
-        return ["".join(ramp[min(9,im.getpixel((x,y))*10//256)] for x in range(im.width)) for y in range(im.height)]
-    except Exception: return [""]*30
 def hero():
-    rows=avatar_rows()
-    portrait="".join(f'<text class="f" style="animation-delay:{.35+i*.018:.3f}s" x="0" y="{i*8+10}" font-family="{MONO}" font-size="7.5" fill="{INK}" xml:space="preserve">{esc(row)}</text>' for i,row in enumerate(rows))
     body=f"""<rect width="{W}" height="420" rx="14" fill="{PAPER}"/>
     <g class="f" {d(0)}><rect class="live" x="48" y="48" width="8" height="8" rx="2" fill="{BLUE}"/>{tx(66,57,"INFORMATION SCIENCE & ENGINEERING",12,MUTED,MONO,400)}</g>
     <text class="r" {d(.15)} x="44" y="188" font-family="{SERIF}" font-size="112" letter-spacing="-2.5" fill="{INK}">K Akash</text>
     <text class="r" {d(.3)} x="48" y="248" font-family="{SANS}" font-size="20" fill="{SOFT}">I build useful software, explore AI/ML,</text>
     <text class="r" {d(.4)} x="48" y="278" font-family="{SANS}" font-size="20" fill="{SOFT}">and share what I learn along the way.</text>
     <g class="f" {d(.7)}>{tx(48,365,"AI / ML  ·  WEB DEVELOPMENT  ·  SOFTWARE",12,BLUE,MONO,600)}{tx(48,396,"github.com/Akashh28",13,INK,MONO,400)}</g>
-    <g transform="translate(535 65)">{portrait}</g>
+    <g class="f" style="animation-delay:.5s" transform="translate(650 92)"><circle cx="70" cy="70" r="112" fill="none" stroke="{RULE}" stroke-width="1"/><circle cx="70" cy="70" r="82" fill="none" stroke="{BLUE}" stroke-width="1.5"/><circle cx="70" cy="70" r="51" fill="{DEEP}"/><path d="M70 -35V175M-35 70H175" stroke="{RULE}" stroke-width="1"/><circle class="live" cx="70" cy="70" r="7" fill="{BLUE}"/></g>
     <path d="M48 320H832" stroke="{RULE}" stroke-width="1"/>
     <g class="f" {d(.85)}>{tx(690,350,"BASED IN",10,MUTED,MONO,600)}{tx(690,374,"INDIA",18,INK,SERIF,400)}</g>"""
     write("hero.svg",(W,420,body),"K Akash — Information Science student and aspiring AI/ML engineer")
