@@ -1,6 +1,6 @@
 <!-- Editorial profile cards. SVG spacing is built into the cards; keep each row tight. -->
 <div align="center">
-<a href="https://akashh28.github.io/portfolioo/"><img src="./cards/hero.svg" width="100%" alt="K Akash, Information Science student and aspiring AI/ML engineer." /></a><br>
+<a href="https://akashh28.github.io/portfolioo/"><img src="./cards/Gemini_Generated_Image_5kkjad5kkjad5kkj.png" width="100%" alt="ASCII portrait of K Akash." /></a><br>
 <img src="./cards/heatmap.svg" width="100%" alt="K Akash's contribution graph, in blue, refreshed daily" /><br>
 <img src="./cards/activity.svg" width="100%" alt="Contributions in the last 12 months, by month, with streak and busiest day" /><br>
 <a href="https://github.com/Akashh28?tab=repositories"><img src="./cards/tile-1.svg" width="33.333%" alt="BUILD: projects and practical software" /></a><a href="https://akashh28.github.io/portfolioo/"><img src="./cards/tile-2.svg" width="33.333%" alt="BRAND: portfolio and developer identity" /></a><a href="https://github.com/Akashh28"><img src="./cards/tile-3.svg" width="33.333%" alt="LEARN: AI, machine learning and Python" /></a><br>
